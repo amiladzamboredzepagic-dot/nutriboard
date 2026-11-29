@@ -21,15 +21,18 @@ npx expo start
 
 # Screenshots
 
-## Home in light mode
-![Home in light mode](docs/home_screen_light.jpeg)
-
-## Home in dark mode
-![Home in dark mode](docs/home_screen_dark.jpeg)
-
-## Recipes Tab
-![Recipes tab](docs/recipes_tab.jpeg)
-
-## Profiles Tab
-![Profile tab](docs/profile_tab.jpeg)
+<table>
+  <tr>
+    <td align="center"><b>Home (Light Mode)</b></td>
+    <td align="center"><b>Home (Dark Mode)</b></td>
+    <td align="center"><b>Recipes Tab</b></td>
+    <td align="center"><b>Profile Tab</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/home_screen_light.jpeg" alt="Home in light mode" width="220"></td>
+    <td><img src="docs/home_screen_dark.jpeg" alt="Home in dark mode" width="220"></td>
+    <td><img src="docs/recipes_tab.jpeg" alt="Recipes tab" width="220"></td>
+    <td><img src="docs/profile_tab.jpeg" alt="Profile tab" width="220"></td>
+  </tr>
+</table>
 
