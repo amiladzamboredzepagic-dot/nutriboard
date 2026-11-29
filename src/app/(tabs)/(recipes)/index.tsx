@@ -1,17 +1,14 @@
 import { Spacing } from "@/constants/theme";
+import { useRecipes } from "@/contexts/recipes-context";
 import { useTheme } from "@/hooks/use-theme";
-import {
-  useRecipeActions,
-  type RecipeLoadStatus,
-} from "@/hooks/use-recipe-actions";
+import { useRecipeActions } from "@/hooks/use-recipe-actions";
 import { useRouter } from "expo-router";
 import {
   filterRecipes,
   getRecipeSummary,
-  loadRecipes,
   sortRecipes,
 } from "@/utils/recipes";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   FlatList,
   StyleSheet,
@@ -19,16 +16,14 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { Recipe, RecipeFilter, RecipeSortOrder } from "@/types";
+import type { RecipeFilter, RecipeSortOrder } from "@/types";
 import { DeleteRecipeModal } from "@/components/DeleteRecipeModal";
 import { RecipeCard } from "@/components/RecipeCard";
 import { RecipeListFeedback } from "@/components/RecipeListFeedback";
 import { RecipeListHeader } from "@/components/RecipeListHeader";
 
 export default function HomeScreen() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [status, setStatus] = useState<RecipeLoadStatus>("loading");
-  const [attempt, setAttempt] = useState(0);
+  const { recipes, setRecipes, status, setStatus, retry } = useRecipes();
   const [selectedFilter, setSelectedFilter] = useState<RecipeFilter>("all");
   const [selectedSort, setSelectedSort] =
     useState<RecipeSortOrder>("newest");
@@ -49,23 +44,6 @@ export default function HomeScreen() {
     setStatus,
   });
 
-  useEffect(() => {
-    let ignore = false;
-
-    void loadRecipes().then((result) => {
-      if (ignore) return;
-
-      if (result.status === "ready") {
-        setRecipes(result.recipes);
-      }
-      setStatus(result.status);
-    });
-
-    return () => {
-      ignore = true;
-    };
-  }, [attempt]);
-
   const { recipeCount, totalPrepMinutes, maxServings } =
     getRecipeSummary(recipes);
   const visibleRecipes = sortRecipes(
@@ -76,10 +54,6 @@ export default function HomeScreen() {
   const columns = width >= 900 ? 3 : width >= 600 ? 2 : 1;
   const cardWidth =
     (width - Spacing.lg * 2 - Spacing.lg * (columns - 1)) / columns;
-  const retry = () => {
-    setStatus("loading");
-    setAttempt((currentAttempt) => currentAttempt + 1);
-  };
   const emptyStateStatus = status === "ready" ? "empty" : status;
 
   return (

@@ -18,7 +18,7 @@ export default function RecipeDetailsScreen() {
       return;
     }
 
-    router.replace('/');
+    router.replace('/(tabs)/(recipes)');
   };
 
   return (

@@ -4,7 +4,7 @@
 // │   ├── (recipes) Recipes Stack
 // │   │   ├── index — Recipes (Labs 6/7)
 // │   │   └── recipe/[id] — Recipe details (Labs 6/7)
-// │   └── (profile) Profile Stack
+// │   └── profile Profile Stack
 // │       └── index — Profile
 // ├── about — About (root Stack screen)
 // ├── delete-recipe — Delete Recipe confirmation (root Stack modal)

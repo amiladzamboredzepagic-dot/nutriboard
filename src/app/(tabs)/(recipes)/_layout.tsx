@@ -6,6 +6,10 @@ import { FontSizes, Spacing } from '@/constants/theme';
 import { useHeaderOptions } from '@/hooks/use-header-options';
 import { useTheme } from '@/hooks/use-theme';
 
+export const unstable_settings = {
+  anchor: 'index',
+};
+
 export default function RecipesLayout() {
   const headerOptions = useHeaderOptions();
   const theme = useTheme();
@@ -33,7 +37,7 @@ export default function RecipesLayout() {
           title: '',
           headerTintColor: theme.primary,
           headerLeft: () => (
-            <Link href="/" dismissTo asChild>
+            <Link href="/(tabs)/(recipes)" dismissTo asChild>
               <Pressable
                 accessibilityLabel="Back to recipes"
                 accessibilityRole="button"
