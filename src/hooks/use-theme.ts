@@ -12,7 +12,7 @@ export function useTheme() {
   const { themeMode } = useThemeMode();
   const scheme =
     themeMode === 'system'
-      ? systemScheme === 'unspecified' || systemScheme === null
+      ? systemScheme === null
         ? 'light'
         : systemScheme
       : themeMode;
