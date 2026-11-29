@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { FontSizes, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -16,6 +16,12 @@ export default function TabLayout() {
         tabBarInactiveTintColor: theme.text,
         tabBarLabelStyle: {
           fontSize: FontSizes.caption,
+          fontWeight: '500',
+          marginTop: Spacing.xs,
+        },
+        tabBarIconStyle: {
+          width: 46,
+          height: 30,
         },
         tabBarStyle: {
           backgroundColor: theme.backgroundElement,
@@ -32,10 +38,10 @@ export default function TabLayout() {
           title: 'Recipes',
           tabBarAccessibilityLabel: 'Recipes',
           tabBarLabelPosition: 'below-icon',
-          tabBarLabel: ({ focused, color }) => (
+          tabBarIcon: ({ focused, color }) => (
             <View
               style={[
-                styles.tabContent,
+                styles.iconHighlight,
                 focused && { backgroundColor: theme.backgroundSelected },
               ]}
             >
@@ -48,7 +54,6 @@ export default function TabLayout() {
                 tintColor={color}
                 size={20}
               />
-              <Text style={[styles.tabLabel, { color }]}>Recipes</Text>
             </View>
           ),
         }}
@@ -58,18 +63,12 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  tabContent: {
+  iconHighlight: {
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.xs,
     minWidth: 42,
+    height: 28,
     paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.xs,
     borderRadius: Radius.lg,
-  },
-  tabLabel: {
-    fontSize: FontSizes.caption,
-    fontWeight: '500',
-    lineHeight: 12,
   },
 });
