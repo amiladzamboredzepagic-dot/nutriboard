@@ -8,9 +8,11 @@ export default function ProfileScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <Text style={[styles.title, { color: theme.text }]}>Profile</Text>
+      <Text style={[styles.title, { color: theme.text }]}>
+        Save your own recipes
+      </Text>
       <Text style={[styles.description, { color: theme.textSecondary }]}>
-        Sign in or create an account to save recipes and manage your profile.
+        Sign in or create an account to keep your recipes together.
       </Text>
     </View>
   );

@@ -5,7 +5,7 @@
 // │   │   ├── index — Recipes (Labs 6/7)
 // │   │   └── recipe/[id] — Recipe details (Labs 6/7)
 // │   └── (profile) Profile Stack
-// │       └── profile — Profile (new section from the Figma prototype)
+// │       └── index — Profile
 // ├── about — About (root Stack screen)
 // ├── delete-recipe — Delete Recipe confirmation (root Stack modal)
 // └── +not-found — Not Found (root fallback)
@@ -15,33 +15,15 @@ import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { Spacing } from '@/constants/theme';
 import { ThemeModeProvider } from '@/contexts/theme-mode-context';
+import { useHeaderOptions } from '@/hooks/use-header-options';
 import { useTheme } from '@/hooks/use-theme';
 
 function RootStack() {
+  const headerOptions = useHeaderOptions();
   const theme = useTheme();
 
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: theme.background,
-        },
-        headerLargeStyle: {
-          backgroundColor: theme.background,
-        },
-        headerTitleStyle: {
-          fontWeight: 'bold',
-          color: theme.text,
-        },
-        headerLargeTitleStyle: {
-          color: theme.text,
-        },
-        headerTintColor: theme.text,
-        headerShadowVisible: false,
-        headerLargeTitleShadowVisible: false,
-        contentStyle: { backgroundColor: theme.background },
-      }}
-    >
+    <Stack screenOptions={headerOptions}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen
         name="about"

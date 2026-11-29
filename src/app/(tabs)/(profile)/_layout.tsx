@@ -1,16 +1,18 @@
 import { Stack } from 'expo-router';
 
-import { useTheme } from '@/hooks/use-theme';
+import { useHeaderOptions } from '@/hooks/use-header-options';
 
 export default function ProfileLayout() {
-  const theme = useTheme();
+  const headerOptions = useHeaderOptions();
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: theme.background },
-      }}
-    />
+    <Stack screenOptions={headerOptions}>
+      <Stack.Screen
+        name="index"
+        options={{
+          title: 'Profile',
+        }}
+      />
+    </Stack>
   );
 }
