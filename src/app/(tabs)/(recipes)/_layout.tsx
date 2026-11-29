@@ -20,7 +20,13 @@ export default function RecipesLayout() {
         name="index"
         options={{
           title: 'My NutriBoard Recipes',
-          headerLargeTitle: true,
+          headerLargeTitle: false,
+          headerTitleAlign: 'center',
+          headerTitleStyle: {
+            color: theme.primary,
+            fontSize: FontSizes.title,
+            fontWeight: '400',
+          },
           headerLeft: () => (
             <Link href="/about" style={{ color: theme.primary, fontSize: 16 }}>
               About
