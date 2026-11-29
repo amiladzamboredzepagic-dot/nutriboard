@@ -1,3 +1,15 @@
+// Planned navigator tree:
+// Root Stack
+// ├── (tabs) Tab Navigator
+// │   ├── (recipes) Recipes Stack
+// │   │   ├── index — Recipes (Labs 6/7)
+// │   │   └── recipe/[id] — Recipe details (Labs 6/7)
+// │   └── (account) Account Stack
+// │       └── account — Create Account (new section from the Figma prototype)
+// ├── about — About (root Stack screen)
+// ├── delete-recipe — Delete Recipe confirmation (root Stack modal)
+// └── +not-found — Not Found (root fallback)
+
 import { Link, Stack } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, Text } from 'react-native';
