@@ -8,6 +8,7 @@ import { useTheme } from '@/hooks/use-theme';
 
 export const unstable_settings = {
   anchor: 'index',
+  initialRouteName: 'index',
 };
 
 export default function RecipesLayout() {

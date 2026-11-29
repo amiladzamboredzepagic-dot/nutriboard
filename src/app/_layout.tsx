@@ -19,6 +19,10 @@ import { ThemeModeProvider } from '@/contexts/theme-mode-context';
 import { useHeaderOptions } from '@/hooks/use-header-options';
 import { useTheme } from '@/hooks/use-theme';
 
+export const unstable_settings = {
+  initialRouteName: '(tabs)',
+};
+
 function RootStack() {
   const headerOptions = useHeaderOptions();
   const theme = useTheme();
