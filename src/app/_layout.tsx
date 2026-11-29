@@ -1,11 +1,11 @@
 // Planned navigator tree:
 // Root Stack
-// ├── (tabs) Tab Navigator
+// ├── (tabs) Native Tabs
 // │   ├── (recipes) Recipes Stack
 // │   │   ├── index — Recipes (Labs 6/7)
 // │   │   └── recipe/[id] — Recipe details (Labs 6/7)
-// │   └── (account) Account Stack
-// │       └── account — Create Account (new section from the Figma prototype)
+// │   └── (profile) Profile Stack
+// │       └── profile — Profile (new section from the Figma prototype)
 // ├── about — About (root Stack screen)
 // ├── delete-recipe — Delete Recipe confirmation (root Stack modal)
 // └── +not-found — Not Found (root fallback)

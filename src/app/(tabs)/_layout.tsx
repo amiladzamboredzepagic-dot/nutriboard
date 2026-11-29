@@ -1,74 +1,47 @@
-import { SymbolView } from 'expo-symbols';
-import { Tabs } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { NativeTabs } from 'expo-router/native-tabs';
 
-import { FontSizes, Radius, Spacing } from '@/constants/theme';
+import { FontSizes } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export default function TabLayout() {
   const theme = useTheme();
 
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: theme.primary,
-        tabBarInactiveTintColor: theme.text,
-        tabBarLabelStyle: {
+    <NativeTabs
+      backgroundColor={theme.backgroundElement}
+      tintColor={theme.primary}
+      iconColor={{
+        default: theme.textSecondary,
+        selected: theme.primary,
+      }}
+      indicatorColor={theme.backgroundSelected}
+      rippleColor={theme.backgroundSelected}
+      labelStyle={{
+        default: {
+          color: theme.textSecondary,
           fontSize: FontSizes.caption,
-          fontWeight: '500',
-          marginTop: Spacing.xs,
         },
-        tabBarIconStyle: {
-          width: 46,
-          height: 30,
-        },
-        tabBarStyle: {
-          backgroundColor: theme.backgroundElement,
-          borderTopColor: theme.backgroundSelected,
-          borderTopWidth: StyleSheet.hairlineWidth,
-          elevation: 0,
-          shadowOpacity: 0,
+        selected: {
+          color: theme.primary,
+          fontSize: FontSizes.caption,
+          fontWeight: '600',
         },
       }}
     >
-      <Tabs.Screen
-        name="(recipes)"
-        options={{
-          title: 'Recipes',
-          tabBarAccessibilityLabel: 'Recipes',
-          tabBarLabelPosition: 'below-icon',
-          tabBarIcon: ({ focused, color }) => (
-            <View
-              style={[
-                styles.iconHighlight,
-                focused && { backgroundColor: theme.backgroundSelected },
-              ]}
-            >
-              <SymbolView
-                name={{
-                  ios: 'house',
-                  android: 'home',
-                  web: 'home',
-                }}
-                tintColor={color}
-                size={20}
-              />
-            </View>
-          ),
-        }}
-      />
-    </Tabs>
+      <NativeTabs.Trigger name="(recipes)">
+        <NativeTabs.Trigger.Label>Recipes</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="house"
+          md="home"
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="(profile)">
+        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="person.crop.circle"
+          md="person"
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
-
-const styles = StyleSheet.create({
-  iconHighlight: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: 42,
-    height: 28,
-    paddingHorizontal: Spacing.md,
-    borderRadius: Radius.lg,
-  },
-});
