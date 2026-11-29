@@ -28,8 +28,8 @@ npx expo start
 ![Home in dark mode](docs/home_screen_dark.jpeg)
 
 ## Recipes Tab
-![Recipes tab](recipes_tab.jpeg)
+![Recipes tab](docs/recipes_tab.jpeg)
 
 ## Profiles Tab
-![Profile tab](profile_tab.jpeg)
+![Profile tab](docs/profile_tab.jpeg)
 
