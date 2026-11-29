@@ -42,21 +42,7 @@ function RootStack() {
         contentStyle: { backgroundColor: theme.background },
       }}
     >
-      <Stack.Screen
-        name="index"
-        options={{
-          title: 'My NutriBoard Recipes',
-          headerLargeTitle: true,
-          headerRight: () => (
-            <Link
-              href="/about"
-              style={{ color: theme.primary, fontSize: 16 }}
-            >
-              About
-            </Link>
-          ),
-        }}
-      />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen
         name="about"
         options={{

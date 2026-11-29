@@ -20,10 +20,10 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Recipe, RecipeFilter, RecipeSortOrder } from "@/types";
-import { RecipeCard } from "../components/RecipeCard";
-import { DeleteRecipeModal } from "../components/DeleteRecipeModal";
-import { RecipeListFeedback } from "../components/RecipeListFeedback";
-import { RecipeListHeader } from "../components/RecipeListHeader";
+import { DeleteRecipeModal } from "@/components/DeleteRecipeModal";
+import { RecipeCard } from "@/components/RecipeCard";
+import { RecipeListFeedback } from "@/components/RecipeListFeedback";
+import { RecipeListHeader } from "@/components/RecipeListHeader";
 
 export default function HomeScreen() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
