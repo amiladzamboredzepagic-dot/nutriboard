@@ -7,6 +7,7 @@
 // │   └── profile Profile Stack
 // │       └── index — Profile
 // ├── about — About (root Stack screen)
+// ├── new-recipe — Add recipe (root Stack modal)
 // ├── delete-recipe — Delete Recipe confirmation (root Stack modal)
 // └── +not-found — Not Found (root fallback)
 
@@ -25,6 +26,10 @@ function RootStack() {
   return (
     <Stack screenOptions={headerOptions}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="new-recipe"
+        options={{ title: 'Add recipe', presentation: 'modal' }}
+      />
       <Stack.Screen
         name="about"
         options={{

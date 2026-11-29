@@ -21,12 +21,14 @@ export default function RecipesLayout() {
         options={{
           title: 'My NutriBoard Recipes',
           headerLargeTitle: true,
-          headerRight: () => (
-            <Link
-              href="/about"
-              style={{ color: theme.primary, fontSize: 16 }}
-            >
+          headerLeft: () => (
+            <Link href="/about" style={{ color: theme.primary, fontSize: 16 }}>
               About
+            </Link>
+          ),
+          headerRight: () => (
+            <Link href="/new-recipe" style={{ color: theme.primary, fontSize: 16 }}>
+              Add
             </Link>
           ),
         }}

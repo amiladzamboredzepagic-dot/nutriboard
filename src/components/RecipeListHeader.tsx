@@ -1,9 +1,11 @@
-import { StyleSheet, View } from "react-native";
+import { Link } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { Spacing } from "@/constants/theme";
+import { FontSizes, Radius, Spacing } from "@/constants/theme";
 import { FilterChip } from "@/components/FilterChip";
 import { RecipeStats } from "@/components/RecipeStats";
 import { ThemeModeSwitch } from "@/components/ThemeModeSwitch";
+import { useTheme } from "@/hooks/use-theme";
 import type { RecipeFilter, RecipeSortOrder } from "@/types";
 
 type RecipeListHeaderProps = {
@@ -38,6 +40,8 @@ export function RecipeListHeader({
   selectedSort,
   onSortChange,
 }: RecipeListHeaderProps) {
+  const theme = useTheme();
+
   return (
     <View style={styles.container}>
       <ThemeModeSwitch />
@@ -64,6 +68,21 @@ export function RecipeListHeader({
           />
         ))}
       </View>
+      <Link href="/new-recipe" asChild>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Add recipe"
+          style={StyleSheet.flatten([
+            styles.addButton,
+            { backgroundColor: theme.backgroundSelected, borderColor: theme.primary },
+          ])}
+        >
+          <View style={[styles.addIcon, { backgroundColor: theme.primary }]}>
+            <Text style={[styles.addIconText, { color: theme.background }]}>+</Text>
+          </View>
+          <Text style={[styles.addLabel, { color: theme.primary }]}>Add recipe</Text>
+        </Pressable>
+      </Link>
     </View>
   );
 }
@@ -77,5 +96,32 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: Spacing.md,
     marginTop: Spacing.lg,
+  },
+  addButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.md,
+    minHeight: 48,
+    marginTop: Spacing.xl,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderWidth: 1,
+    borderRadius: Radius.md,
+  },
+  addIcon: {
+    width: 24,
+    height: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: Radius.pill,
+  },
+  addIconText: {
+    fontSize: 18,
+    fontWeight: "700",
+    lineHeight: 22,
+  },
+  addLabel: {
+    fontSize: FontSizes.body,
+    fontWeight: "700",
   },
 });
